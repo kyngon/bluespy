@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BluetoothObserver.Server", "BluetoothObserver.Server\BluetoothObserver.Server.csproj", "{D4FEB5F6-24FE-4BF5-A9B1-1D58C2F8489C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BluetoothObserver.Shared", "BluetoothObserver.Shared\BluetoothObserver.Shared.csproj", "{72CFA069-F1E2-48B3-A020-F029458A1380}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BluetoothObserver.Client", "BluetoothObserver.Client\BluetoothObserver.Client.csproj", "{41733AEC-8CCB-47F1-A7AD-F203F64992C9}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D4FEB5F6-24FE-4BF5-A9B1-1D58C2F8489C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D4FEB5F6-24FE-4BF5-A9B1-1D58C2F8489C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D4FEB5F6-24FE-4BF5-A9B1-1D58C2F8489C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D4FEB5F6-24FE-4BF5-A9B1-1D58C2F8489C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{72CFA069-F1E2-48B3-A020-F029458A1380}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{72CFA069-F1E2-48B3-A020-F029458A1380}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{72CFA069-F1E2-48B3-A020-F029458A1380}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{72CFA069-F1E2-48B3-A020-F029458A1380}.Release|Any CPU.Build.0 = Release|Any CPU
+		{41733AEC-8CCB-47F1-A7AD-F203F64992C9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{41733AEC-8CCB-47F1-A7AD-F203F64992C9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{41733AEC-8CCB-47F1-A7AD-F203F64992C9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{41733AEC-8CCB-47F1-A7AD-F203F64992C9}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

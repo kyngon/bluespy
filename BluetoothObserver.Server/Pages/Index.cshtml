@@ -1,0 +1,80 @@
+
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Bluetooth Observations";
+}
+
+<h1>Bluetooth Observations</h1>
+
+<form method="get">
+    <label>Client ID: <input type="text" name="ClientId" value="@Model.ClientId" /></label>
+    <label>Manufacturer: <input type="text" name="Manufacturer" value="@Model.Manufacturer" /></label>
+    <label>Device ID: <input type="text" name="DeviceId" value="@Model.DeviceId" /></label>
+    <label>Min RSSI: <input type="number" name="MinRssi" value="@Model.MinRssi" /></label>
+    <label>From: <input type="datetime-local" name="From" value="@Model.FromString" /></label>
+    <label>To: <input type="datetime-local" name="To" value="@Model.ToString" /></label>
+    <label>Sort by:
+        <select name="SortBy">
+            <option value="Timestamp" @(Model.SortBy == "Timestamp" ? "selected" : null)>Timestamp</option>
+            <option value="Rssi" @(Model.SortBy == "Rssi" ? "selected" : null)>RSSI</option>
+            <option value="DeviceId" @(Model.SortBy == "DeviceId" ? "selected" : null)>Device ID</option>
+        </select>
+    </label>
+    <label>Order:
+        <select name="SortOrder">
+            <option value="desc" @(Model.SortOrder == "desc" ? "selected" : null)>Descending</option>
+            <option value="asc" @(Model.SortOrder == "asc" ? "selected" : null)>Ascending</option>
+        </select>
+    </label>
+    <button type="submit">Filter</button>
+</form>
+
+<table border="1" cellpadding="5">
+    <thead>
+        <tr>
+            <th>Timestamp</th>
+            <th>Device ID</th>
+            <th>Manufacturer</th>
+            <th>Client ID</th>
+            <th>RSSI</th>
+            <th>Device Name</th>
+            <th>Type</th>
+            <th>Location</th>
+            <th>Metadata</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var obs in Model.Observations)
+    {
+        <tr>
+            <td>@obs.Timestamp.ToString("u")</td>
+            <td>@obs.BluetoothDeviceId</td>
+            <td>@obs.BluetoothManufacturer</td>
+            <td>@obs.ClientId</td>
+            <td>@obs.Rssi</td>
+            <td>@obs.DeviceName</td>
+            <td>@obs.ObservationType</td>
+            <td>@obs.Location</td>
+            <td>@obs.Metadata</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<div style="margin-top:1em;">
+    <form method="get" style="display:inline;">
+        @* Keep filters and sorting in pagination links *@
+        <input type="hidden" name="ClientId" value="@Model.ClientId" />
+        <input type="hidden" name="Manufacturer" value="@Model.Manufacturer" />
+        <input type="hidden" name="DeviceId" value="@Model.DeviceId" />
+        <input type="hidden" name="MinRssi" value="@Model.MinRssi" />
+        <input type="hidden" name="From" value="@Model.FromString" />
+        <input type="hidden" name="To" value="@Model.ToString" />
+        <input type="hidden" name="SortBy" value="@Model.SortBy" />
+        <input type="hidden" name="SortOrder" value="@Model.SortOrder" />
+        <button type="submit" name="Page" value="@(Model.Page - 1)" @(Model.Page <= 1 ? "disabled" : null)>Previous</button>
+        Page @Model.Page of @Model.TotalPages
+        <button type="submit" name="Page" value="@(Model.Page + 1)" @(Model.Page >= Model.TotalPages ? "disabled" : null)>Next</button>
+    </form>
+</div>

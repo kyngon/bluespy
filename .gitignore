@@ -1,0 +1,42 @@
+# .NET & Visual Studio
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.vs/
+.vscode/
+
+# Build results
+[Bb]in/
+[Oo]bj/
+
+# Rider
+.idea/
+*.sln.iml
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# SQLite database
+*.db
+*.db-shm
+*.db-wal
+
+# Logs
+*.log
+
+# Others
+*.swp
+*.tmp
+
+# Test results
+TestResults/
+
+# User secrets
+secrets.json
+
+# Dotnet tool restore
+.dotnet_tool/

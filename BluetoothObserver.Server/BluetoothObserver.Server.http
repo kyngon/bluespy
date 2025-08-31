@@ -1,0 +1,26 @@
+@BluetoothObserver.Server_HostAddress = http://localhost:5004
+
+# Get all observations
+GET {{BluetoothObserver.Server_HostAddress}}/api/observations
+Accept: application/json
+
+###
+
+# Post a new observation (replace values as needed)
+POST {{BluetoothObserver.Server_HostAddress}}/api/observations
+Content-Type: application/json
+X-Api-Key: YourSuperSecretApiKeyHere
+
+{
+  "timestamp": "2025-08-04T12:00:00Z",
+  "bluetoothDeviceId": "ABC123",
+  "bluetoothManufacturer": "TestManufacturer",
+  "clientId": "TestClient1",
+  "rssi": -60,
+  "deviceName": "Device_1",
+  "observationType": "advertisement",
+  "location": "TestLocation",
+  "metadata": "{\"test\":true}"
+}
+
+###
